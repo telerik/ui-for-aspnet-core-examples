@@ -1,0 +1,44 @@
+name: Build Mvc, Razor Pages and ContentSecurityPolicy Solutions
+
+on:
+  push
+
+permissions:
+   contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout repo
+      uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      
+    - name: Setup .NET
+      uses: actions/setup-dotnet@9a946fdbd5fb07b82b2f5a4466058b876ab72bb2 # v5.3.0
+      with:
+        dotnet-version: 10.x.x
+
+    #  Telerik.Examples.Mvc Project Restore & Build
+    - name: Restore NuGet Packages for Telerik.Examples.Mvc
+      run: |
+        dotnet restore Telerik.Examples.Mvc/Telerik.Examples.Mvc/Telerik.Examples.Mvc.csproj -r win-x64
+    
+    - name: Build Telerik.Examples.Mvc Project
+      run: dotnet build Telerik.Examples.Mvc/Telerik.Examples.Mvc/Telerik.Examples.Mvc.csproj -r win-x64 --no-restore
+
+    #  Telerik.Examples.RazorPages Project Restore & Build
+    - name: Restore NuGet Packages for Telerik.Examples.RazorPages
+      run: |
+        dotnet restore Telerik.Examples.RazorPages/Telerik.Examples.RazorPages/Telerik.Examples.RazorPages.csproj -r win-x64
+
+    - name: Build Telerik.Examples.RazorPages Project
+      run: dotnet build Telerik.Examples.RazorPages/Telerik.Examples.RazorPages/Telerik.Examples.RazorPages.csproj -r win-x64 --no-restore
+
+    #  Telerik.Examples.ContentSecurityPolicy Project Restore & Build
+    - name: Restore NuGet Packages for Telerik.Examples.ContentSecurityPolicy Project
+      run: |
+        dotnet restore Telerik.Examples.ContentSecurityPolicy/Telerik.Examples.ContentSecurityPolicy.csproj -r win-x64
+    
+    - name: Build Telerik.Examples.ContentSecurityPolicy Project
+      run: dotnet build Telerik.Examples.ContentSecurityPolicy/Telerik.Examples.ContentSecurityPolicy.csproj -r win-x64 --no-restore
