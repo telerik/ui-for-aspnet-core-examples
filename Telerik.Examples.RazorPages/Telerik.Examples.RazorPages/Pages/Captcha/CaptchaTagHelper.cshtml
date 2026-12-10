@@ -27,7 +27,7 @@
                    captcha-id="@ViewData["CaptchaId"]">
         <handler url="@Url.Page("CaptchaTagHelper", "Reset" )" />
         <audio-handler function-handler="audioHandler" />
-        <!-- the validation handler request is sent to the server when the Captcha is blurred -->
+        @* the validation handler request is sent to the server when the Captcha is blurred *@
         <validation-handler url="@Url.Page("CaptchaTagHelper", "Validate")" />
     </kendo-captcha>
     
