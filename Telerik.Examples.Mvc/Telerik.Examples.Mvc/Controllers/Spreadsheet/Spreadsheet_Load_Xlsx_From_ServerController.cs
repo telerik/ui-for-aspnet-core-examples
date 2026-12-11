@@ -1,9 +1,9 @@
-﻿using Microsoft.AspNetCore.Hosting;
+﻿using System.IO;
+
 using Microsoft.AspNetCore.Mvc;
-using NuGet.ContentModel;
-using System.IO;
-using Telerik.SvgIcons;
-using Telerik.Web.Spreadsheet;
+using Microsoft.AspNetCore.Hosting;
+
+using Telerik.Spreadsheet.Web;
 
 namespace Telerik.Examples.Mvc.Controllers.Spreadsheet
 {
@@ -28,7 +28,7 @@ namespace Telerik.Examples.Mvc.Controllers.Spreadsheet
             {
                 Stream fileStream = System.IO.File.OpenRead(filePath);
                 var workbook = Workbook.Load(fileStream, Path.GetExtension(filePath));
-                return Content(workbook.ToJson(), Telerik.Web.Spreadsheet.MimeTypes.JSON);
+                return Content(workbook.ToJson(), MimeTypes.JSON);
             }
             else
             {
