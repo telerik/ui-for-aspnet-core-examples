@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -30,7 +30,7 @@
     <PackageReference Include="Telerik.Export.Core" Version="1.2.2" />
     <PackageReference Include="Telerik.UI.for.AspNet.Core" Version="2026.3.1015" />
     <PackageReference Include="Telerik.Web.Captcha" Version="*" />
-    <PackageReference Include="Telerik.Web.Spreadsheet" Version="*" />
+    <PackageReference Include="Telerik.Spreadsheet.Web" Version="1.2.2" />
   </ItemGroup>
 
   <ItemGroup>
