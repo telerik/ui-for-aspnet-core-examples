@@ -1,25 +1,25 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
-using Telerik.Examples.Mvc.Models;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Hosting;
 using System.IO;
 using System.Text.RegularExpressions;
-using Telerik.Windows.Documents.Flow.FormatProviders.Docx;
-using Telerik.Windows.Documents.Flow.FormatProviders.Html;
-using Telerik.Windows.Documents.Flow.Model.Collections;
-using Telerik.Windows.Documents.Flow.Model.Styles;
-using Telerik.Windows.Documents.Flow.Model;
-using Kendo.Core.Export;
+
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Hosting;
+
+using Telerik.Export.Core;
+using Telerik.Documents.Flow.Model;
+using Telerik.Documents.Flow.Model.Styles;
+using Telerik.Documents.Flow.Model.Collections;
+using Telerik.Documents.Flow.FormatProviders.Docx;
+using Telerik.Documents.Flow.FormatProviders.Html;
 
 namespace Telerik.Examples.Mvc.Controllers.Editor
 {
     public class Editor_Header_And_Footer_SimulationController : Controller
     {
         private readonly IWebHostEnvironment _hostingEnvironment;
+        private readonly TimeSpan _defaultTimeout = new TimeSpan(0, 1, 0);
+
         public Editor_Header_And_Footer_SimulationController(IWebHostEnvironment hostingEnvironment)
         {
             _hostingEnvironment = hostingEnvironment;
@@ -40,13 +40,13 @@ namespace Telerik.Examples.Mvc.Controllers.Editor
 
             using (FileStream input = new FileStream(docXFilePath, FileMode.Open))
             {
-                document = docxProvider.Import(input);
+                document = docxProvider.Import(input, _defaultTimeout);
                 headers = (Paragraph) document.Sections.First().Headers.Default.Blocks.First();
                 headerBlockContent = headers.Inlines;
                 footers = (Paragraph) document.Sections.First().Footers.Default.Blocks.First();
                 footerBlockContent = footers.Inlines;
             }
-            var htmlString = htmlProvider.Export(document);
+            var htmlString = htmlProvider.Export(document, _defaultTimeout);
             var headerString = headerBlockContent[0].ToString();
             var footerString = footerBlockContent[1].ToString();
 
@@ -80,7 +80,7 @@ namespace Telerik.Examples.Mvc.Controllers.Editor
             byte[] exportFileStreamProcessed;
             using (Stream output = exportFileStreamRaw.FileStream)
             {
-                var document = docxProvider.Import(output);
+                var document = docxProvider.Import(output, _defaultTimeout);
                 Header defaultHeader = document.Sections.First().Headers.Add();
                 Paragraph defaultHeaderParagraph = defaultHeader.Blocks.AddParagraph();
                 defaultHeaderParagraph.TextAlignment = Alignment.Center;
@@ -90,7 +90,7 @@ namespace Telerik.Examples.Mvc.Controllers.Editor
                 Paragraph defaultFooterParagraph = defaultFooter.Blocks.AddParagraph();
                 defaultFooterParagraph.TextAlignment = Alignment.Center;
                 defaultFooterParagraph.Inlines.AddRun(footer);
-                exportFileStreamProcessed = docxProvider.Export(document);
+                exportFileStreamProcessed = docxProvider.Export(document, _defaultTimeout);
             }
             try
             {
